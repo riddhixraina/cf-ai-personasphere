@@ -1,0 +1,22 @@
+{
+  "name": "persona-workers",
+  "version": "1.0.0",
+  "description": "Cloudflare Workers for PersonaSphere API",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "wrangler build",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "echo \"Add tests for worker logic\" && exit 0"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20251109.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.46.0"
+  }
+}

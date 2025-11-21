@@ -1,0 +1,75 @@
+name = "persona-workers"
+main = "src/index.ts"
+compatibility_date = "2025-11-09"
+workers_dev = true
+
+[[d1_databases]]
+binding = "PERSONA_D1"
+database_name = "persona_db"
+database_id = "bd8f56a0-4244-4f28-8b2b-94d47eda4c5e"
+
+[[kv_namespaces]]
+binding = "PERSONA_STATES"
+id = "4017b57938b0447f961ec1ea28a26d10"
+preview_id = "47c860f533b046b4b6373bd3505dc12b"
+
+[[kv_namespaces]]
+binding = "SESSION_STATES"
+id = "4b746b0bc5bf48c4820ce1ff335866af"
+preview_id = "e129ba39ead74c6c857d88c621dbee8f"
+
+# Uncomment and fill once R2 bucket is available
+# [[r2_buckets]]
+# binding = "PERSONA_R2"
+# bucket_name = "persona-sphere"
+
+# Placeholder for Vectorize namespace; configure via dashboard, then set binding name
+# [vectorize]
+# binding = "PERSONA_VECTORIZE"
+# index_name = "persona-space"
+
+# Workers AI binding (automatically available in production and local dev)
+# Models available: @cf/meta/llama-3.3-70b-instruct-fp8-fast (recommended), @cf/meta/llama-3.1-8b-instruct-awq, @cf/baai/bge-base-en-v1.5, etc.
+# See: https://developers.cloudflare.com/workers-ai/models/
+# Note: Workers AI works in local dev with `wrangler dev` - no additional config needed!
+
+# Durable Object for workflow coordination
+# Note: Durable Objects must be deployed first before they work in remote dev
+# Uncomment after first deployment: wrangler deploy
+# Then you can use: wrangler dev --remote
+# [[durable_objects.bindings]]
+# name = "INTERACTION_COORDINATOR"
+# class_name = "InteractionCoordinator"
+# script_name = "persona-workers"
+
+# Scheduled event for processing background jobs (runs every 5 minutes)
+# Uncomment and configure once deployed
+# [[triggers.crons]]
+# cron = "*/5 * * * *"
+
+[vars]
+# Workers AI is automatically available via env.AI binding in PRODUCTION (no config needed!)
+# Models: @cf/meta/llama-3.1-8b-instruct-awq, @cf/meta/llama-3.2-3b-instruct, etc.
+# Embeddings: @cf/baai/bge-base-en-v1.5 (384 dims), @cf/baai/bge-large-en-v1.5 (1024 dims)
+
+# For LOCAL DEVELOPMENT: Configure AI Gateway to use real AI (not mock responses)
+# Option 1: Direct OpenAI API (simplest for testing)
+# AI_GATEWAY_ENDPOINT = "https://api.openai.com/v1/chat/completions"
+# AI_GATEWAY_TOKEN = "sk-your-openai-api-key-here"
+
+# Option 2: Cloudflare AI Gateway (with caching, rate limiting)
+# Get these from: https://dash.cloudflare.com → AI → AI Gateway
+# AI_GATEWAY_ENDPOINT = "https://gateway.ai.cloudflare.com/v1/YOUR_ACCOUNT/YOUR_GATEWAY/openai/chat/completions"
+# AI_GATEWAY_TOKEN = "your-cloudflare-token-here"
+
+# If both are empty, mock responses will be used (for UI testing only)
+AI_GATEWAY_ENDPOINT = ""
+AI_GATEWAY_TOKEN = ""
+
+# JWT Configuration (for future authentication)
+JWT_AUDIENCE = "persona-sphere"
+JWT_ISSUER = "persona-sphere"
+
+[dev]
+port = 8787
+
