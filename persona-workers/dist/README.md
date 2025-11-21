@@ -1,1 +1,0 @@
-This folder contains the built output assets for the worker "persona-workers" generated at 2025-11-21T01:48:25.094Z.
